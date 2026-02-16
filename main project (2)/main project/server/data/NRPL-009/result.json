@@ -1,0 +1,24 @@
+{
+  "before": {
+    "date": "2026-01-14",
+    "visualUrl": "C:/Users/ROUNAK/Downloads/main project (2)/main project/server/data/NRPL-009\\visual_before.png"
+  },
+  "after": {
+    "date": "2026-02-08",
+    "visualUrl": "C:/Users/ROUNAK/Downloads/main project (2)/main project/server/data/NRPL-009\\visual_after.png"
+  },
+  "ndviBefore": "C:/Users/ROUNAK/Downloads/main project (2)/main project/server/data/NRPL-009\\ndvi_before.png",
+  "ndviAfter": "C:/Users/ROUNAK/Downloads/main project (2)/main project/server/data/NRPL-009\\ndvi_after.png",
+  "changeMask": "C:/Users/ROUNAK/Downloads/main project (2)/main project/server/data/NRPL-009\\change_mask.png",
+  "metrics": {
+    "beforeCloud": 0.000241,
+    "afterCloud": 0.000604,
+    "vegetationLossPercent": 9.86,
+    "builtUpIncreasePercent": 0.35,
+    "changeAreaApproxSqKm": 0.0,
+    "significantChangePercent": 1.26,
+    "avgNdviBefore": 0.2762,
+    "avgNdviAfter": 0.249,
+    "totalPixels": 35308
+  }
+}

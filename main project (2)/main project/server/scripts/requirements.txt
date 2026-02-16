@@ -1,0 +1,8 @@
+# Python dependencies for Sentinel-2 analysis worker
+pystac-client>=0.8.0
+odc-stac>=0.3.9
+rioxarray>=0.15.0
+xarray>=2024.1.0
+numpy>=1.26.0
+matplotlib>=3.8.0
+Pillow>=10.0.0

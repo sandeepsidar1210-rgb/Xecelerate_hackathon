@@ -1,0 +1,24 @@
+{
+  "before": {
+    "date": "2026-01-14",
+    "visualUrl": "C:\\Users\\ROUNAK\\Downloads\\main project (2)\\main project\\server\\data\\compare_1771029624956\\visual_before.png"
+  },
+  "after": {
+    "date": "2026-02-08",
+    "visualUrl": "C:\\Users\\ROUNAK\\Downloads\\main project (2)\\main project\\server\\data\\compare_1771029624956\\visual_after.png"
+  },
+  "ndviBefore": "C:\\Users\\ROUNAK\\Downloads\\main project (2)\\main project\\server\\data\\compare_1771029624956\\ndvi_before.png",
+  "ndviAfter": "C:\\Users\\ROUNAK\\Downloads\\main project (2)\\main project\\server\\data\\compare_1771029624956\\ndvi_after.png",
+  "changeMask": "C:\\Users\\ROUNAK\\Downloads\\main project (2)\\main project\\server\\data\\compare_1771029624956\\change_mask.png",
+  "metrics": {
+    "beforeCloud": 0.000241,
+    "afterCloud": 0.000604,
+    "vegetationLossPercent": 5.29,
+    "builtUpIncreasePercent": 0.14,
+    "changeAreaApproxSqKm": 0.0,
+    "significantChangePercent": 1.01,
+    "avgNdviBefore": 0.1767,
+    "avgNdviAfter": 0.1673,
+    "totalPixels": 35308
+  }
+}
