@@ -2,6 +2,7 @@ import { readDb, writeDb } from '../infra/jsondb';
 import { promises as fs } from 'fs';
 import path from 'path';
 import { parse } from 'csv-parse/sync';
+import axios from 'axios';
 
 export interface Industry {
   id: string;
@@ -21,6 +22,126 @@ export interface Industry {
   detectedHeight: number;
   zoningLimit: number;
   lastSync: string;
+}
+
+const OFFICIAL_API_URL = process.env.CSIDC_OFFICIAL_API_URL?.trim() ?? '';
+const OFFICIAL_API_TOKEN = process.env.CSIDC_OFFICIAL_API_TOKEN?.trim() ?? '';
+const OFFICIAL_API_KEY = process.env.CSIDC_OFFICIAL_API_KEY?.trim() ?? '';
+const OFFICIAL_API_ITEMS_PATH = process.env.CSIDC_OFFICIAL_API_ITEMS_PATH?.trim() ?? '';
+const OFFICIAL_API_TIMEOUT_MS = Number(process.env.CSIDC_OFFICIAL_API_TIMEOUT_MS ?? 15000);
+
+function safeNumber(value: unknown, fallback = 0): number {
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : fallback;
+}
+
+function getNestedValue(source: unknown, dotPath: string): unknown {
+  if (!source || !dotPath) return undefined;
+  return dotPath.split('.').reduce<unknown>((acc, key) => {
+    if (acc && typeof acc === 'object' && key in (acc as Record<string, unknown>)) {
+      return (acc as Record<string, unknown>)[key];
+    }
+    return undefined;
+  }, source);
+}
+
+function toSeverity(value: unknown): Industry['severity'] {
+  const normalized = String(value ?? 'none').toLowerCase();
+  if (normalized === 'high' || normalized === 'medium' || normalized === 'low' || normalized === 'none') {
+    return normalized;
+  }
+  return 'none';
+}
+
+function toIndustryRecord(input: Record<string, unknown>, index: number): Industry {
+  const now = new Date().toISOString();
+  return {
+    id: String(input.id ?? input.plotId ?? input.plot_id ?? input.industryId ?? input.industry_id ?? `CSIDC-${index + 1}`),
+    name: String(input.name ?? input.industryName ?? input.industry_name ?? ''),
+    allottee: String(input.allottee ?? input.allotteeName ?? input.allottee_name ?? input.ownerName ?? input.owner_name ?? ''),
+    approvedArea: safeNumber(input.approvedArea ?? input.approved_area ?? input.sanctionedArea ?? input.sanctioned_area),
+    detectedArea: safeNumber(input.detectedArea ?? input.detected_area ?? input.actualArea ?? input.actual_area),
+    violationType: String(input.violationType ?? input.violation_type ?? input.deviationType ?? input.deviation_type ?? 'None'),
+    severity: toSeverity(input.severity),
+    lat: safeNumber(input.lat ?? input.latitude),
+    lon: safeNumber(input.lon ?? input.lng ?? input.long ?? input.longitude),
+    ndviPrevious: safeNumber(input.ndviPrevious ?? input.ndvi_previous),
+    ndviCurrent: safeNumber(input.ndviCurrent ?? input.ndvi_current),
+    ndbiPrevious: safeNumber(input.ndbiPrevious ?? input.ndbi_previous),
+    ndbiCurrent: safeNumber(input.ndbiCurrent ?? input.ndbi_current),
+    approvedHeight: safeNumber(input.approvedHeight ?? input.approved_height),
+    detectedHeight: safeNumber(input.detectedHeight ?? input.detected_height),
+    zoningLimit: safeNumber(input.zoningLimit ?? input.zoning_limit),
+    lastSync: String(input.lastSync ?? input.last_sync ?? now),
+  };
+}
+
+function extractItems(data: unknown): Record<string, unknown>[] {
+  if (Array.isArray(data)) {
+    return data.filter((item): item is Record<string, unknown> => !!item && typeof item === 'object');
+  }
+
+  if (data && typeof data === 'object') {
+    const source = data as Record<string, unknown>;
+
+    if (OFFICIAL_API_ITEMS_PATH) {
+      const nested = getNestedValue(source, OFFICIAL_API_ITEMS_PATH);
+      if (Array.isArray(nested)) {
+        return nested.filter((item): item is Record<string, unknown> => !!item && typeof item === 'object');
+      }
+    }
+
+    const candidates = ['items', 'data', 'results', 'records'];
+    for (const key of candidates) {
+      const value = source[key];
+      if (Array.isArray(value)) {
+        return value.filter((item): item is Record<string, unknown> => !!item && typeof item === 'object');
+      }
+    }
+  }
+
+  return [];
+}
+
+export function getOfficialApiStatus() {
+  return {
+    configured: Boolean(OFFICIAL_API_URL),
+    url: OFFICIAL_API_URL || null,
+    hasToken: Boolean(OFFICIAL_API_TOKEN),
+    hasApiKey: Boolean(OFFICIAL_API_KEY),
+    itemsPath: OFFICIAL_API_ITEMS_PATH || null,
+  };
+}
+
+export async function syncIndustriesFromOfficialApi(): Promise<number> {
+  if (!OFFICIAL_API_URL) {
+    return 0;
+  }
+
+  const headers: Record<string, string> = {};
+  if (OFFICIAL_API_TOKEN) {
+    headers.Authorization = `Bearer ${OFFICIAL_API_TOKEN}`;
+  }
+  if (OFFICIAL_API_KEY) {
+    headers['x-api-key'] = OFFICIAL_API_KEY;
+  }
+
+  const response = await axios.get(OFFICIAL_API_URL, {
+    headers,
+    timeout: OFFICIAL_API_TIMEOUT_MS,
+  });
+
+  const rawItems = extractItems(response.data);
+  if (rawItems.length === 0) {
+    return 0;
+  }
+
+  const mapped = rawItems.map((item, index) => toIndustryRecord(item, index));
+  const db = await readDb();
+  db.industries = mapped;
+  await writeDb(db);
+  (global as any)._industries_cache = mapped;
+  return mapped.length;
 }
 
 export async function ingestIndustriesFromCsv() {
@@ -63,6 +184,14 @@ export async function getIndustries(): Promise<Industry[]> {
   const db = await readDb();
   const items = (db.industries as Industry[]) || [];
   if (!items || items.length === 0) {
+    const officialCount = await syncIndustriesFromOfficialApi().catch(() => 0);
+    if (officialCount > 0) {
+      const updatedDb = await readDb();
+      const syncedItems = (updatedDb.industries as Industry[]) || [];
+      (global as any)._industries_cache = syncedItems;
+      return syncedItems;
+    }
+
     const sample: Industry[] = [
       {
         id: 'NRPL-001',

@@ -6,7 +6,7 @@ import { router as industryRouter } from './routes/industry.routes';
 import { router as authRouter } from './routes/auth.routes';
 import { router as uploadRouter } from './routes/upload.routes';
 import { router as actionsRouter } from './routes/actions.routes';
-import { getIndustries } from '../services/industry.service';
+import { getIndustries, syncIndustriesFromOfficialApi } from '../services/industry.service';
 
 const app = express();
 
@@ -25,5 +25,9 @@ app.use('/api/upload', uploadRouter);
 app.use('/api/actions', actionsRouter);
 
 getIndustries().catch(() => {});
+
+if (process.env.CSIDC_OFFICIAL_API_URL && process.env.CSIDC_AUTO_SYNC === 'true') {
+  syncIndustriesFromOfficialApi().catch(() => {});
+}
 
 export default app;

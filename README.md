@@ -129,6 +129,22 @@ DATABASE_URL=your_database_url
 API_KEY=your_api_key
 ```
 
+For backend live CSIDC data sync, add these variables in your runtime environment:
+```
+CSIDC_OFFICIAL_API_URL=https://<official-csidc-endpoint>
+CSIDC_OFFICIAL_API_TOKEN=<optional-bearer-token>
+CSIDC_OFFICIAL_API_KEY=<optional-api-key>
+CSIDC_OFFICIAL_API_ITEMS_PATH=<optional-dot-path-like-data.items>
+CSIDC_OFFICIAL_API_TIMEOUT_MS=15000
+CSIDC_AUTO_SYNC=true
+```
+
+### Live CSIDC data sync endpoints
+
+- `GET /api/industry/source-status` → check whether official API config is present
+- `POST /api/industry/sync-official` → pull latest records from official API into local DB
+- `GET /api/industry/all` → frontend-consumed data (after sync, this returns official data)
+
 ## 📖 Features
 
 - 🗺️ Interactive satellite mapping and monitoring
