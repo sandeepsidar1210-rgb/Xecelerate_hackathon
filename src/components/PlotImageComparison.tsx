@@ -1,7 +1,12 @@
-import { useEffect, useState, useMemo } from 'react';
+import { useEffect, useState, useMemo, useRef, useCallback } from 'react';
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
 import { ZoomIn, ZoomOut, Maximize2, Calendar, AlertTriangle, CheckCircle, Bell, Send, Building2, Shield, Clock, CheckCheck, Loader2, Leaf, Trees } from 'lucide-react';
 import { compareImagery } from '../api/imagery';
 import { sendEncroachmentAlert, sendVegetationAlert, type AlertResponse, type VegetationAlertResponse } from '../api/actions';
+
+const SATELLITE_TILE_URL = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+const SATELLITE_ATTRIBUTION = 'Imagery &copy; Esri';
 
 /** Return { latest: 'YYYY-MM-DD', oneMonthAgo: 'YYYY-MM-DD' } based on today */
 function getComparisonDates() {
@@ -97,6 +102,69 @@ export default function PlotImageComparison({
   const [vegAlertSent, setVegAlertSent] = useState(false);
   const [vegAlertResponse, setVegAlertResponse] = useState<VegetationAlertResponse | null>(null);
   const [vegAlertError, setVegAlertError] = useState<string | null>(null);
+
+  // Leaflet map refs for side-by-side panels
+  const prevMapContainerRef = useRef<HTMLDivElement | null>(null);
+  const currMapContainerRef = useRef<HTMLDivElement | null>(null);
+  const prevMapInstanceRef = useRef<L.Map | null>(null);
+  const currMapInstanceRef = useRef<L.Map | null>(null);
+  // Leaflet map refs for slider view
+  const sliderMapContainerRef = useRef<HTMLDivElement | null>(null);
+  const sliderMapInstanceRef = useRef<L.Map | null>(null);
+
+  // Helper: create a non-interactive satellite Leaflet map in a container
+  const createSatelliteMap = useCallback((container: HTMLDivElement, lat: number, lon: number): L.Map => {
+    const map = L.map(container, {
+      center: [lat, lon],
+      zoom: 17,
+      zoomControl: false,
+      attributionControl: false,
+      dragging: false,
+      scrollWheelZoom: false,
+      doubleClickZoom: false,
+      boxZoom: false,
+      keyboard: false,
+      touchZoom: false,
+    });
+    L.tileLayer(SATELLITE_TILE_URL, { maxZoom: 19, attribution: SATELLITE_ATTRIBUTION }).addTo(map);
+    return map;
+  }, []);
+
+  // Initialize / destroy side-by-side maps
+  useEffect(() => {
+    if (viewMode !== 'side-by-side') return;
+    // small timeout lets the DOM settle after React render
+    const timer = setTimeout(() => {
+      if (prevMapContainerRef.current && !prevMapInstanceRef.current) {
+        prevMapInstanceRef.current = createSatelliteMap(prevMapContainerRef.current, coordinates.lat, coordinates.lon);
+      }
+      if (currMapContainerRef.current && !currMapInstanceRef.current) {
+        currMapInstanceRef.current = createSatelliteMap(currMapContainerRef.current, coordinates.lat, coordinates.lon);
+      }
+    }, 50);
+    return () => {
+      clearTimeout(timer);
+      prevMapInstanceRef.current?.remove();
+      prevMapInstanceRef.current = null;
+      currMapInstanceRef.current?.remove();
+      currMapInstanceRef.current = null;
+    };
+  }, [viewMode, coordinates.lat, coordinates.lon, createSatelliteMap]);
+
+  // Initialize / destroy slider map
+  useEffect(() => {
+    if (viewMode !== 'slider') return;
+    const timer = setTimeout(() => {
+      if (sliderMapContainerRef.current && !sliderMapInstanceRef.current) {
+        sliderMapInstanceRef.current = createSatelliteMap(sliderMapContainerRef.current, coordinates.lat, coordinates.lon);
+      }
+    }, 50);
+    return () => {
+      clearTimeout(timer);
+      sliderMapInstanceRef.current?.remove();
+      sliderMapInstanceRef.current = null;
+    };
+  }, [viewMode, coordinates.lat, coordinates.lon, createSatelliteMap]);
 
   // Auto-send alert when violation is detected (only once per plot)
   const handleSendAlert = async () => {
@@ -288,8 +356,11 @@ export default function PlotImageComparison({
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseUp}
         >
-          {/* Current Image (Background) */}
-          <div className="absolute inset-0">
+          {/* Real satellite map background (shared for slider) */}
+          <div ref={sliderMapContainerRef} className="absolute inset-0" style={{ zIndex: 0 }} />
+
+          {/* Current Image overlay (Background layer) */}
+          <div className="absolute inset-0" style={{ zIndex: 1 }}>
             <img
               src={displayCurrentImage}
               alt="Current Satellite"
@@ -302,6 +373,7 @@ export default function PlotImageComparison({
                 transition: isDragging ? 'none' : 'transform 0.3s' 
               }}
               draggable={false}
+              onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
             />
             <div className="absolute top-4 right-4 bg-white/95 backdrop-blur-sm px-4 py-2 rounded-lg shadow-lg" style={{ border: '2px solid #138808' }}>
               <div className="flex items-center gap-2 text-xs font-semibold" style={{ color: '#138808' }}>
@@ -412,34 +484,10 @@ export default function PlotImageComparison({
           </div>
           
           <div className="relative overflow-hidden" style={{ height: '500px' }}>
-            {/* Satellite imagery background - mixed terrain with vegetation */}
-            <div className="absolute inset-0" style={{
-              background: `
-                linear-gradient(165deg, 
-                  #4a5d3a 0%, #5a6d4a 12%, #6a7d5a 25%, 
-                  #5a6d4a 38%, #4a5d3a 50%, #5a6d4a 62%,
-                  #6a7d5a 75%, #5a6d4a 88%, #4a5d3a 100%
-                )`
-            }}>
-              {/* Natural terrain texture */}
-              <div className="absolute inset-0" style={{
-                backgroundImage: `
-                  radial-gradient(ellipse at 30% 25%, rgba(70, 90, 50, 0.4) 0%, transparent 40%),
-                  radial-gradient(ellipse at 70% 60%, rgba(80, 100, 60, 0.3) 0%, transparent 35%),
-                  radial-gradient(ellipse at 20% 75%, rgba(90, 110, 70, 0.3) 0%, transparent 30%)
-                `
-              }} />
-              {/* Subtle field boundaries */}
-              <div className="absolute inset-0" style={{
-                backgroundImage: `
-                  linear-gradient(90deg, transparent 0%, transparent 49%, rgba(60, 80, 45, 0.15) 50%, transparent 51%, transparent 100%),
-                  linear-gradient(0deg, transparent 0%, transparent 49%, rgba(60, 80, 45, 0.12) 50%, transparent 51%, transparent 100%)
-                `,
-                backgroundSize: '80px 80px'
-              }} />
-            </div>
+            {/* Real satellite map background */}
+            <div ref={prevMapContainerRef} className="absolute inset-0" style={{ zIndex: 0 }} />
             {loading && !previousImage && !fallbackBeforeImage ? (
-              <div className="absolute inset-0 flex items-center justify-center" style={{ backgroundColor: 'rgba(0,0,0,0.3)' }}>
+              <div className="absolute inset-0 flex items-center justify-center" style={{ backgroundColor: 'rgba(0,0,0,0.3)', zIndex: 1 }}>
                 <div className="text-center">
                   <div className="animate-spin w-8 h-8 border-4 rounded-full mx-auto mb-3" style={{ borderColor: 'rgba(255,255,255,0.3)', borderTopColor: '#00C853' }} />
                   <div className="text-sm text-white">Loading satellite imagery...</div>
@@ -454,14 +502,16 @@ export default function PlotImageComparison({
                 objectFit: 'cover',
                 objectPosition: 'center center',
                 transform: 'scale(1.3)',
-                transformOrigin: 'center center'
+                transformOrigin: 'center center',
+                zIndex: 1
               }}
               draggable={false}
+              onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
             />
             ) : null}
             
             {/* Approved Area Overlay - clean thin green boundary */}
-            <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <svg className="absolute inset-0 w-full h-full pointer-events-none" style={{ zIndex: 2 }} viewBox="0 0 100 100" preserveAspectRatio="none">
               <defs>
                 <filter id="textShadow" x="-50%" y="-50%" width="200%" height="200%">
                   <feDropShadow dx="0.2" dy="0.2" stdDeviation="0.4" floodColor="#000000" floodOpacity="0.8"/>
@@ -514,42 +564,10 @@ export default function PlotImageComparison({
           </div>
           
           <div className="relative overflow-hidden" style={{ height: '500px' }}>
-            {/* Satellite imagery background - mixed terrain with development */}
-            <div className="absolute inset-0" style={{
-              background: `
-                linear-gradient(165deg, 
-                  #4a5d3a 0%, #5a6d4a 12%, #6a7d5a 25%, 
-                  #5a6d4a 38%, #4a5d3a 50%, #5a6d4a 62%,
-                  #6a7d5a 75%, #5a6d4a 88%, #4a5d3a 100%
-                )`
-            }}>
-              {/* Natural terrain texture */}
-              <div className="absolute inset-0" style={{
-                backgroundImage: `
-                  radial-gradient(ellipse at 30% 25%, rgba(70, 90, 50, 0.4) 0%, transparent 40%),
-                  radial-gradient(ellipse at 70% 60%, rgba(80, 100, 60, 0.3) 0%, transparent 35%),
-                  radial-gradient(ellipse at 20% 75%, rgba(90, 110, 70, 0.3) 0%, transparent 30%)
-                `
-              }} />
-              {/* Subtle field boundaries */}
-              <div className="absolute inset-0" style={{
-                backgroundImage: `
-                  linear-gradient(90deg, transparent 0%, transparent 49%, rgba(60, 80, 45, 0.15) 50%, transparent 51%, transparent 100%),
-                  linear-gradient(0deg, transparent 0%, transparent 49%, rgba(60, 80, 45, 0.12) 50%, transparent 51%, transparent 100%)
-                `,
-                backgroundSize: '80px 80px'
-              }} />
-              {/* Development/construction area visible in current image */}
-              {hasDeviation && (
-                <div className="absolute" style={{
-                  right: '10%', top: '18%', width: '22%', height: '30%',
-                  background: 'linear-gradient(135deg, rgba(140, 125, 100, 0.5) 0%, rgba(160, 140, 115, 0.4) 100%)',
-                  borderRadius: '2px'
-                }} />
-              )}
-            </div>
+            {/* Real satellite map background */}
+            <div ref={currMapContainerRef} className="absolute inset-0" style={{ zIndex: 0 }} />
             {loading && !currentImage && !fallbackAfterImage ? (
-              <div className="absolute inset-0 flex items-center justify-center" style={{ backgroundColor: 'rgba(0,0,0,0.3)' }}>
+              <div className="absolute inset-0 flex items-center justify-center" style={{ backgroundColor: 'rgba(0,0,0,0.3)', zIndex: 1 }}>
                 <div className="text-center">
                   <div className="animate-spin w-8 h-8 border-4 rounded-full mx-auto mb-3" style={{ borderColor: 'rgba(255,255,255,0.3)', borderTopColor: '#FF1744' }} />
                   <div className="text-sm text-white">Loading satellite imagery...</div>
@@ -564,14 +582,16 @@ export default function PlotImageComparison({
                 objectFit: 'cover',
                 objectPosition: 'center center',
                 transform: 'scale(1.3)',
-                transformOrigin: 'center center'
+                transformOrigin: 'center center',
+                zIndex: 1
               }}
               draggable={false}
+              onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
             />
             ) : null}
             
             {/* Approved boundary + Detected Violation Overlay */}
-            <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <svg className="absolute inset-0 w-full h-full pointer-events-none" style={{ zIndex: 2 }} viewBox="0 0 100 100" preserveAspectRatio="none">
               <defs>
                 <filter id="labelShadow" x="-50%" y="-50%" width="200%" height="200%">
                   <feDropShadow dx="0.2" dy="0.2" stdDeviation="0.4" floodColor="#000000" floodOpacity="0.8"/>
