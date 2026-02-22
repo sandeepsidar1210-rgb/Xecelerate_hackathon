@@ -22,9 +22,9 @@ interface UserMyPlotsProps {
 const plots: Plot[] = [
   {
     plotId: 'NRPL-001',
-    industrialArea: 'Sector 3, Industrial Area',
+    industrialArea: 'Siltara Industrial Area',
     zone: 'Zone A',
-    approvedArea: 5000,
+    approvedArea: 50000,
     currentStatus: 'Active - Compliant',
     complianceRate: 94.5,
     allotmentDate: '2020-03-15',
@@ -32,19 +32,19 @@ const plots: Plot[] = [
   },
   {
     plotId: 'NRPL-002',
-    industrialArea: 'Sector 3, Industrial Area',
+    industrialArea: 'Urla Industrial Area',
     zone: 'Zone A',
-    approvedArea: 8000,
+    approvedArea: 35000,
     currentStatus: 'Under Review',
     complianceRate: 88.2,
     allotmentDate: '2021-07-22',
     statusColor: '#ff9933'
   },
   {
-    plotId: 'CG-BHI-2024-0234',
-    industrialArea: 'Bhilai Industrial Complex',
+    plotId: 'NRPL-005',
+    industrialArea: 'Bhilai Industrial Area',
     zone: 'Zone B',
-    approvedArea: 6500,
+    approvedArea: 30000,
     currentStatus: 'Active - Compliant',
     complianceRate: 96.8,
     allotmentDate: '2019-11-08',
@@ -88,7 +88,7 @@ export default function UserMyPlots({ onNavigate, onLogout, onViewPlotDetail }: 
             <div className="flex items-center gap-6">
               <div className="text-right">
                 <div className="text-xs opacity-75">Industry Allottee</div>
-                <div className="font-semibold">Bhilai Steel Manufacturing Ltd.</div>
+                <div className="font-semibold">Godawari Power & Ispat Ltd.</div>
                 <div className="text-xs" style={{ color: '#ff9933' }}>Plot Owner - Raipur Zone</div>
               </div>
             </div>

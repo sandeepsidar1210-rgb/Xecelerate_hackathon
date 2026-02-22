@@ -10,12 +10,12 @@ interface UserProfileProps {
 export default function UserProfile({ onNavigate, onLogout }: UserProfileProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [formData, setFormData] = useState({
-    companyName: 'Bhilai Steel Manufacturing Ltd.',
+    companyName: 'Godawari Power & Ispat Ltd.',
     registrationNumber: 'CIN-U12345MH2015PTC123456',
-    email: 'contact@bhilaisteel.com',
+    email: 'contact@godawari.com',
     phone: '+91 98765 43210',
     alternatePhone: '+91 98765 43211',
-    address: 'Plot No. NRPL-001, Sector 3, Industrial Area',
+    address: 'Plot No. NRPL-001, Siltara Industrial Area',
     city: 'Raipur',
     state: 'Chhattisgarh',
     pincode: '492001',
@@ -68,7 +68,7 @@ export default function UserProfile({ onNavigate, onLogout }: UserProfileProps) 
             <div className="flex items-center gap-6">
               <div className="text-right">
                 <div className="text-xs opacity-75">Industry Allottee</div>
-                <div className="font-semibold">Bhilai Steel Manufacturing Ltd.</div>
+                <div className="font-semibold">Godawari Power & Ispat Ltd.</div>
                 <div className="text-xs" style={{ color: '#ff9933' }}>Plot Owner - Raipur Zone</div>
               </div>
             </div>

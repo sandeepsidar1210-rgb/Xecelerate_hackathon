@@ -63,7 +63,7 @@ export default function UserRaiseIssue({ onNavigate, onLogout }: UserRaiseIssueP
             <div className="flex items-center gap-6">
               <div className="text-right">
                 <div className="text-xs opacity-75">Industry Allottee</div>
-                <div className="font-semibold">Bhilai Steel Manufacturing Ltd.</div>
+                <div className="font-semibold">Godawari Power & Ispat Ltd.</div>
                 <div className="text-xs" style={{ color: '#ff9933' }}>Plot Owner - Raipur Zone</div>
               </div>
             </div>

@@ -18,7 +18,7 @@ interface IndustrialArea {
 const industrialAreas: IndustrialArea[] = [
   {
     id: 'NRPL-001',
-    name: 'Bhilai Steel Manufacturing Ltd.',
+    name: 'Godawari Power & Ispat Ltd.',
     district: 'Raipur',
     totalPlots: 25,
     occupied: 23,
@@ -31,7 +31,7 @@ const industrialAreas: IndustrialArea[] = [
   },
   {
     id: 'NRPL-002',
-    name: 'Chhattisgarh Pharma Industries',
+    name: 'Sarda Energy & Minerals Ltd.',
     district: 'Raipur',
     totalPlots: 15,
     occupied: 14,
@@ -44,7 +44,7 @@ const industrialAreas: IndustrialArea[] = [
   },
   {
     id: 'NRPL-003',
-    name: 'TechCG Electronics Pvt. Ltd.',
+    name: 'Hira Ferro Alloys Ltd.',
     district: 'Raipur',
     totalPlots: 12,
     occupied: 11,
@@ -57,8 +57,8 @@ const industrialAreas: IndustrialArea[] = [
   },
   {
     id: 'NRPL-004',
-    name: 'Mahadev Textile Mills',
-    district: 'Durg',
+    name: 'Topworth Steel & Power Pvt. Ltd.',
+    district: 'Raipur',
     totalPlots: 18,
     occupied: 17,
     vacant: 1,
@@ -70,8 +70,8 @@ const industrialAreas: IndustrialArea[] = [
   },
   {
     id: 'NRPL-005',
-    name: 'Agro Foods Processing Ltd.',
-    district: 'Raipur',
+    name: 'Shri Bajrang Power & Ispat Ltd.',
+    district: 'Durg',
     totalPlots: 10,
     occupied: 9,
     vacant: 1,
@@ -83,7 +83,7 @@ const industrialAreas: IndustrialArea[] = [
   },
   {
     id: 'NRPL-006',
-    name: 'InfoTech Solutions Hub',
+    name: 'Neco Jayaswal Ltd.',
     district: 'Raipur',
     totalPlots: 8,
     occupied: 8,
@@ -96,8 +96,8 @@ const industrialAreas: IndustrialArea[] = [
   },
   {
     id: 'NRPL-007',
-    name: 'ChemTech Industries Pvt. Ltd.',
-    district: 'Raipur',
+    name: 'Bharat Aluminium Co. Ltd. (BALCO)',
+    district: 'Korba',
     totalPlots: 22,
     occupied: 21,
     vacant: 1,
@@ -109,8 +109,8 @@ const industrialAreas: IndustrialArea[] = [
   },
   {
     id: 'NRPL-008',
-    name: 'AutoParts Manufacturing Co.',
-    district: 'Durg',
+    name: 'Vandana Vidyut Ltd.',
+    district: 'Raipur',
     totalPlots: 16,
     occupied: 15,
     vacant: 1,
@@ -122,8 +122,8 @@ const industrialAreas: IndustrialArea[] = [
   },
   {
     id: 'NRPL-009',
-    name: 'Green Energy Solutions',
-    district: 'Raipur',
+    name: 'ACC Cement Ltd.',
+    district: 'Durg',
     totalPlots: 20,
     occupied: 19,
     vacant: 1,
@@ -135,8 +135,8 @@ const industrialAreas: IndustrialArea[] = [
   },
   {
     id: 'NRPL-010',
-    name: 'Precision Tools & Dies Ltd.',
-    district: 'Raipur',
+    name: 'Jindal Steel & Power Ltd.',
+    district: 'Raigarh',
     totalPlots: 14,
     occupied: 13,
     vacant: 1,

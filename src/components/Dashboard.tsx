@@ -19,7 +19,7 @@ export default function Dashboard({ onNavigate, onLogout }: DashboardProps) {
     {
       id: 1,
       title: 'New Violation Detected',
-      message: 'Plot NRPL-007 (ChemTech Industries) flagged for horizontal + vertical expansion',
+      message: 'Plot NRPL-007 (BALCO - Vedanta) flagged for horizontal + vertical expansion',
       time: '2 hours ago',
       type: 'alert',
       unread: true
@@ -27,7 +27,7 @@ export default function Dashboard({ onNavigate, onLogout }: DashboardProps) {
     {
       id: 2,
       title: 'Inspection Scheduled',
-      message: 'Field inspection scheduled for Mahadev Textile Mills (NRPL-004)',
+      message: 'Field inspection scheduled for Topworth Steel & Power (NRPL-004)',
       time: '5 hours ago',
       type: 'info',
       unread: true
@@ -35,7 +35,7 @@ export default function Dashboard({ onNavigate, onLogout }: DashboardProps) {
     {
       id: 3,
       title: 'Compliance Notice Sent',
-      message: 'Legal notice issued to Bhilai Steel Manufacturing (NRPL-001)',
+      message: 'Legal notice issued to Godawari Power & Ispat (NRPL-001)',
       time: '1 day ago',
       type: 'success',
       unread: false
@@ -77,15 +77,15 @@ export default function Dashboard({ onNavigate, onLogout }: DashboardProps) {
     riskScore: 78,
     confidenceLabel: 'High',
     confidencePercent: 92,
-    ndviPrevious: 0.32,
-    ndviCurrent: 0.18,
-    ndbiPrevious: 0.15,
+    ndviPrevious: 0.25,
+    ndviCurrent: 0.12,
+    ndbiPrevious: 0.28,
     ndbiCurrent: 0.58,
-    approvedHeight: 14,
-    detectedHeight: 20.5,
-    zoningLimit: 16,
-    approvedArea: 22000,
-    detectedArea: 27500,
+    approvedHeight: 30,
+    detectedHeight: 35.5,
+    zoningLimit: 35,
+    approvedArea: 120000,
+    detectedArea: 135000,
     severity: 'high',
     violationType: 'Horizontal + Vertical Expansion',
   };
@@ -778,11 +778,11 @@ export default function Dashboard({ onNavigate, onLogout }: DashboardProps) {
               </thead>
               <tbody>
                 {[
-                  { id: 'NRPL-007', location: 'Siltara Industrial Area', type: 'Horizontal + Vertical Expansion', severity: 'High', detected: '2 hours ago', status: 'Pending' },
-                  { id: 'NRPL-004', location: 'Borai Industrial Area', type: 'Encroachment + Vertical Expansion', severity: 'High', detected: '5 hours ago', status: 'Notice Issued' },
-                  { id: 'NRPL-001', location: 'Sector 3, Industrial Area', type: 'Unauthorized Extension', severity: 'Medium', detected: '1 day ago', status: 'Under Review' },
-                  { id: 'NRPL-008', location: 'Borai Bypass Industrial Zone', type: 'Minor Deviation', severity: 'Medium', detected: '2 days ago', status: 'Assigned' },
-                  { id: 'NRPL-002', location: 'Urla Industrial Complex', type: 'Minor Deviation', severity: 'Low', detected: '3 days ago', status: 'Inspection Scheduled' }
+                  { id: 'NRPL-007', location: 'Korba Industrial Area', type: 'Horizontal + Vertical Expansion', severity: 'High', detected: '2 hours ago', status: 'Pending' },
+                  { id: 'NRPL-004', location: 'Urla Industrial Area', type: 'Encroachment + Vertical Expansion', severity: 'High', detected: '5 hours ago', status: 'Notice Issued' },
+                  { id: 'NRPL-001', location: 'Siltara Industrial Area', type: 'Unauthorized Extension', severity: 'Medium', detected: '1 day ago', status: 'Under Review' },
+                  { id: 'NRPL-008', location: 'Siltara Industrial Area', type: 'Minor Deviation', severity: 'Medium', detected: '2 days ago', status: 'Assigned' },
+                  { id: 'NRPL-002', location: 'Urla Industrial Area', type: 'Minor Deviation', severity: 'Low', detected: '3 days ago', status: 'Inspection Scheduled' }
                 ].map((violation, index) => (
                   <tr
                     key={index}

@@ -22,63 +22,63 @@ interface ViolationsPageProps {
 const violations: Violation[] = [
   {
     plotId: 'NRPL-007',
-    industrialArea: 'Siltara Industrial Area',
+    industrialArea: 'Korba Industrial Area',
     violationType: 'Horizontal + Vertical Expansion',
     severity: 'High',
     detectionDate: '2026-02-12',
     status: 'Pending',
-    allottee: 'ChemTech Industries Pvt. Ltd.',
-    deviation: 5500
+    allottee: 'Bharat Aluminium Co. Ltd. (BALCO)',
+    deviation: 15000
   },
   {
     plotId: 'NRPL-004',
-    industrialArea: 'Borai Industrial Area',
+    industrialArea: 'Urla Industrial Area',
     violationType: 'Encroachment + Vertical Expansion',
     severity: 'High',
     detectionDate: '2026-02-11',
     status: 'Notice Issued',
-    allottee: 'Mahadev Textile Mills',
-    deviation: 4400
+    allottee: 'Topworth Steel & Power Pvt. Ltd.',
+    deviation: 6500
   },
   {
     plotId: 'NRPL-001',
-    industrialArea: 'Sector 3, Industrial Area',
+    industrialArea: 'Siltara Industrial Area',
     violationType: 'Unauthorized Extension',
     severity: 'Medium',
     detectionDate: '2026-02-10',
     status: 'Under Review',
-    allottee: 'Bhilai Steel Manufacturing Ltd.',
-    deviation: 3500
+    allottee: 'Godawari Power & Ispat Ltd.',
+    deviation: 4689
   },
   {
     plotId: 'NRPL-008',
-    industrialArea: 'Borai Bypass Industrial Zone',
+    industrialArea: 'Siltara Industrial Area',
     violationType: 'Minor Deviation',
     severity: 'Medium',
     detectionDate: '2026-02-09',
     status: 'Under Review',
-    allottee: 'AutoParts Manufacturing Co.',
-    deviation: 1200
+    allottee: 'Vandana Vidyut Ltd.',
+    deviation: 2200
   },
   {
     plotId: 'NRPL-002',
-    industrialArea: 'Phase 2, Urla Industrial Complex',
+    industrialArea: 'Urla Industrial Area',
     violationType: 'Minor Deviation',
     severity: 'Low',
     detectionDate: '2026-02-08',
     status: 'Pending',
-    allottee: 'Chhattisgarh Pharma Industries',
-    deviation: 800
+    allottee: 'Sarda Energy & Minerals Ltd.',
+    deviation: 1500
   },
   {
     plotId: 'NRPL-010',
-    industrialArea: 'Mandir Hasaud Industrial Area',
+    industrialArea: 'Raigarh Industrial Area',
     violationType: 'Minor Deviation',
     severity: 'Low',
     detectionDate: '2026-02-07',
     status: 'Pending',
-    allottee: 'Precision Tools & Dies Ltd.',
-    deviation: 500
+    allottee: 'Jindal Steel & Power Ltd.',
+    deviation: 8000
   }
 ];
 

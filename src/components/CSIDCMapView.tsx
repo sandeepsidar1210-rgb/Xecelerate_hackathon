@@ -166,50 +166,50 @@ export function generateAllZones(): Zone[] {
     makeZone({
       id: 'Z1', name: 'Urla Industrial Area', district: 'Raipur',
       cat: 'industrial-area',
-      cLat: 21.2580, cLon: 81.4720, // Corrected: Urla is west of Raipur city
+      cLat: 21.2580, cLon: 81.4720,
       rows: 5, cols: 8, pw: 0.0013, ph: 0.001, gap: 0.00035, angle: 0.04,
       nPlots: 38, occupiedPct: 0.58, encroachPct: 0.11, unauthPct: 0.05, greenPct: 0.08,
-      companies: ['Bhilai Steel Manufacturing Ltd.', 'Chhattisgarh Pharma Industries', 'Raipur Metals Corp.', 'CG Power Systems', 'Mahalaxmi Steels']
+      companies: ['Sarda Energy & Minerals Ltd.', 'Hira Ferro Alloys Ltd.', 'Topworth Steel & Power Pvt. Ltd.']
     }),
     makeZone({
       id: 'Z2', name: 'Siltara Industrial Area', district: 'Raipur',
       cat: 'industrial-area',
-      cLat: 21.2800, cLon: 81.5380, // Corrected: Siltara is north of Raipur
+      cLat: 21.4514, cLon: 81.5296,
       rows: 4, cols: 6, pw: 0.0016, ph: 0.0013, gap: 0.0004, angle: -0.03,
       nPlots: 22, occupiedPct: 0.64, encroachPct: 0.09, unauthPct: 0.05, greenPct: 0.09,
-      companies: ['Godawari Power & Ispat Ltd.', 'Sarda Energy & Minerals Ltd.', 'Neco Industries Ltd.', 'Vandana Vidyut Ltd.']
+      companies: ['Godawari Power & Ispat Ltd.', 'Neco Jayaswal Ltd.', 'Vandana Vidyut Ltd.']
     }),
     makeZone({
-      id: 'Z3', name: 'Naya Raipur SEZ', district: 'Raipur',
+      id: 'Z3', name: 'Raigarh Industrial Area', district: 'Raigarh',
       cat: 'land-bank',
-      cLat: 21.1650, cLon: 81.7800, // Corrected: Naya Raipur is southeast of old Raipur
+      cLat: 21.8974, cLon: 83.3950,
       rows: 7, cols: 8, pw: 0.0020, ph: 0.0016, gap: 0.0005, angle: 0.015,
       nPlots: 52, occupiedPct: 0.48, encroachPct: 0.13, unauthPct: 0.06, greenPct: 0.15,
-      companies: ['ChemTech Industries Pvt. Ltd.', 'Green Energy Solutions', 'NR Polymers Ltd.', 'Capital Infra Ltd.', 'Bio Research Labs', 'SolarTech CG']
+      companies: ['Jindal Steel & Power Ltd.']
     }),
     makeZone({
       id: 'Z4', name: 'Bhilai Industrial Growth Centre', district: 'Durg',
       cat: 'old-industrial',
-      cLat: 21.1894, cLon: 81.2849,
+      cLat: 21.2144, cLon: 81.4254,
       rows: 5, cols: 7, pw: 0.0014, ph: 0.0012, gap: 0.00035, angle: -0.05,
       nPlots: 33, occupiedPct: 0.7, encroachPct: 0.12, unauthPct: 0.06, greenPct: 0.03,
-      companies: ['Mahadev Textile Mills', 'AutoParts Manufacturing Co.', 'Durg Heavy Industries', 'Steel Forge Ltd.', 'CG Alloys']
+      companies: ['Shri Bajrang Power & Ispat Ltd.']
     }),
     makeZone({
-      id: 'Z5', name: 'IT Park Naya Raipur', district: 'Raipur',
-      cat: 'directorate',
-      cLat: 21.1458, cLon: 81.7450,
+      id: 'Z5', name: 'Korba Industrial Area', district: 'Korba',
+      cat: 'industrial-area',
+      cLat: 22.3595, cLon: 82.7501,
       rows: 4, cols: 5, pw: 0.0014, ph: 0.0012, gap: 0.00035, angle: 0.01,
       nPlots: 18, occupiedPct: 0.72, encroachPct: 0.06, unauthPct: 0.0, greenPct: 0.11,
-      companies: ['TechCG Electronics Pvt. Ltd.', 'InfoTech Solutions Hub', 'Digital CG', 'CloudTech Systems']
+      companies: ['Bharat Aluminium Co. Ltd. (BALCO)']
     }),
     makeZone({
-      id: 'Z6', name: 'Borai Industrial Estate', district: 'Durg', // Renamed from Boria, corrected district
+      id: 'Z6', name: 'Jamul Cement Works', district: 'Durg',
       cat: 'old-industrial',
-      cLat: 21.1900, cLon: 81.3700, // Corrected: Borai is near Durg, west of Bhilai
+      cLat: 21.2000, cLon: 81.3500,
       rows: 4, cols: 5, pw: 0.0011, ph: 0.0009, gap: 0.0003, angle: 0.07,
       nPlots: 19, occupiedPct: 0.74, encroachPct: 0.16, unauthPct: 0.05, greenPct: 0.0,
-      companies: ['Hira Ferro Alloys Ltd.', 'Topworth Steel & Power', 'Shri Bajrang Power & Ispat']
+      companies: ['ACC Cement Ltd.']
     }),
   ];
 }
